@@ -12,7 +12,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByName(String name);
 
-    List<Product> findByCategory(String category);
+    List<Product> findByCategory(long category);
 
     List<Product> findByPrice(BigDecimal price);
 
