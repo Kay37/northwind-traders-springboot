@@ -16,11 +16,12 @@ public class Product {
     @Column(name = "ProductName")
     private String name;
 
-    @Column(name = "CategoryID")
-    private Long category;
-
     @Column(name = "UnitPrice")
     private BigDecimal price;
+
+    @ManyToOne
+    @JoinColumn(name = "CategoryID")
+    private Category category;
 
     public Long getProductId() {
         return productId;
@@ -38,11 +39,11 @@ public class Product {
         this.name = name;
     }
 
-    public Long getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(Long category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 

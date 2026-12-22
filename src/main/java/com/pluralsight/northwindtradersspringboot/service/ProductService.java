@@ -1,6 +1,8 @@
 package com.pluralsight.northwindtradersspringboot.service;
 
+import com.pluralsight.northwindtradersspringboot.model.Category;
 import com.pluralsight.northwindtradersspringboot.model.Product;
+import com.pluralsight.northwindtradersspringboot.repository.CategoryRepository;
 import com.pluralsight.northwindtradersspringboot.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
@@ -13,9 +15,12 @@ public class ProductService {
     // *Creating the property for the repository
     private ProductRepository productRepository;
 
+    private CategoryRepository categoryRepository;
+
     //* The constructor that the repository is passed into.
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
         this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     public List<Product> getAllProducts() {
@@ -28,6 +33,15 @@ public class ProductService {
     }
 
     public Product createProduct(Product product) {
+
+        if (product.getCategory() != null) {
+            Long categoryId = product.getCategory().getCategoryId();
+            Optional<Category> category = categoryRepository.findById(categoryId);
+            if (category.isPresent()) {
+                product.setCategory(category.get());
+            }
+        }
+
         return productRepository.save(product);
     }
 
@@ -38,7 +52,11 @@ public class ProductService {
             existingProduct.setName(product.getName());
         }
         if (product.getCategory() != null) {
-            existingProduct.setCategory(product.getCategory());
+            Long categoryId = product.getCategory().getCategoryId();
+            Optional<Category> category = categoryRepository.findById(categoryId);
+            if (category.isPresent()) {
+                product.setCategory(category.get());
+            }
         }
         if (product.getPrice() != null) {
             existingProduct.setPrice(product.getPrice());
