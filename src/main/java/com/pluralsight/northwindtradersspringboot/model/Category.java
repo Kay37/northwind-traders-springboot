@@ -1,10 +1,17 @@
 package com.pluralsight.northwindtradersspringboot.model;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "Categories")
+@JsonPropertyOrder({
+        "category id",
+        "name",
+        "description"
+})
 public class Category {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "CategoryID")
@@ -12,6 +19,9 @@ public class Category {
 
     @Column(name = "CategoryName")
     private String categoryName;
+
+    @Column(name = "Description")
+    private String description;
 
     public Long getCategoryId() {
         return categoryId;
@@ -28,4 +38,13 @@ public class Category {
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
     }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
 }

@@ -1,11 +1,18 @@
 package com.pluralsight.northwindtradersspringboot.model;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "Products")
+@JsonPropertyOrder({
+        "productId",
+        "name",
+        "price",
+        "category"
+})
 public class Product {
 
     @Id
@@ -22,6 +29,10 @@ public class Product {
     @ManyToOne
     @JoinColumn(name = "CategoryID")
     private Category category;
+
+    @ManyToOne
+    @JoinColumn(name = "SupplierID")
+    private Supplier supplier;
 
     public Long getProductId() {
         return productId;
